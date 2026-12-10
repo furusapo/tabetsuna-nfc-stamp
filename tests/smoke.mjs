@@ -23,7 +23,8 @@ const server = createServer(async (request, response) => {
     return;
   }
   try {
-    response.writeHead(200, { 'Content-Type': types.get(file) }).end(await readFile(join(root, file)));
+    const content = await readFile(join(root, file));
+    response.writeHead(200, { 'Content-Type': types.get(file) }).end(content);
   } catch {
     response.writeHead(404).end();
   }
@@ -93,10 +94,11 @@ async function save(page, name) {
 
 try {
   const engine = process.env.STAMP_ENGINE === 'webkit' ? 'webkit' : 'chromium';
+  const allowAutoplay = process.env.STAMP_AUTOPLAY === 'allowed';
   browser = await (engine === 'webkit' ? webkit : chromium).launch({
     ...(engine === 'chromium' && {
       ...(process.env.CHROMIUM_BIN && { executablePath: process.env.CHROMIUM_BIN }),
-      args: ['--autoplay-policy=document-user-activation-required']
+      args: ['--autoplay-policy=' + (allowAutoplay ? 'no-user-gesture-required' : 'document-user-activation-required')]
     })
   });
   const desktop = await open({ viewport: { width: 1366, height: 900 } });
@@ -113,9 +115,13 @@ try {
   const mute = page.getByRole('button', { name: '消音', exact: true });
 
   if (engine === 'chromium') {
-    assert.equal(await page.locator('#sound-hint').textContent(), '画面をタップすると音が鳴るよ');
-    assert.equal(await page.evaluate(() => window.notesStarted), 0);
-    await page.getByRole('heading').tap();
+    if (allowAutoplay) {
+      assert.equal(await page.locator('#sound-hint').textContent(), '');
+    } else {
+      assert.equal(await page.locator('#sound-hint').textContent(), '画面をタップすると音が鳴るよ');
+      assert.equal(await page.evaluate(() => window.notesStarted), 0);
+      await page.getByRole('heading').tap();
+    }
     await page.waitForFunction(() => window.notesStarted === 3);
   }
 
