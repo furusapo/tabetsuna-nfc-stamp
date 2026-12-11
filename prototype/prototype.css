@@ -1,0 +1,96 @@
+body {
+  background: radial-gradient(ellipse at 50% 14%, #fff9e6, transparent 65%), #f3e7cc;
+}
+
+.playground {
+  width: min(100%, 490px);
+  padding: clamp(18px, 4vw, 30px) clamp(12px, 4vw, 30px);
+  background: #fffaf0;
+  border-color: #edddbc;
+  box-shadow: 0 7px 0 #e9d6ac, 0 18px 45px #71482317;
+}
+
+.playground .brand {
+  margin: 0 0 8px;
+  color: #6d7443;
+}
+
+.playground h1 {
+  font-size: clamp(1.6rem, 6.6vw, 2.45rem);
+  text-shadow: none;
+  letter-spacing: .025em;
+  color: #57392d;
+}
+
+.playground .character {
+  display: block;
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 360 / 336;
+  margin: 4px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 55%, #f6e8bb 0%, #f9edcd 35%, transparent 68%);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.character img, .character canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.character canvas, .character.is-ready img { visibility: hidden; }
+.character.is-ready canvas { visibility: visible; }
+
+.reaction {
+  display: grid;
+  place-items: center;
+  min-height: 1.7em;
+  margin: 0 0 14px;
+  color: #684939;
+  font-weight: 800;
+  font-size: clamp(1rem, 5vw, 1.45rem);
+}
+
+.playground.is-complete .reaction { color: #8a4630; }
+
+.playground .replay {
+  min-width: 0;
+  color: #3e2b20;
+  background: #f9c671;
+}
+
+.playground .sound { background: #fff6df; }
+
+.extra-controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 9px;
+}
+
+.extra-controls button {
+  min-height: 44px;
+  border-color: transparent;
+  background: transparent;
+  color: #6f503a;
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.playground .sound-hint { margin-bottom: 0; }
+
+@media (max-height: 660px) {
+  .playground .character { width: min(100%, 285px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character.is-ready img { visibility: visible; }
+  .character.is-ready canvas { visibility: hidden; }
+}

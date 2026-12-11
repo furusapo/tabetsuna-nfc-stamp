@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8efda">
+  <meta name="referrer" content="no-referrer">
+  <title>おとうふとあそぼう｜たべつな</title>
+  <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./prototype.css">
+  <script src="./runtime/rive.js" defer></script>
+  <script src="./prototype.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <main class="card playground" id="stamp-card" data-stamp-mode="manual">
+    <header>
+      <p class="brand">たべつな</p>
+      <h1>おとうふとあそぼう</h1>
+    </header>
+
+    <button type="button" class="character" id="character" aria-label="おとうふをタップ">
+      <img src="./tofu-static.svg" alt="" width="360" height="336">
+      <canvas width="360" height="336" aria-hidden="true"></canvas>
+    </button>
+
+    <p class="reaction" id="reaction" role="status">おとうふを さわってみてね</p>
+    <div class="controls" hidden>
+      <button type="button" class="replay" id="replay">スタンプをおす</button>
+      <button type="button" class="sound" id="mute" aria-label="消音" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z"/>
+          <path class="waves" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.6 7.6 0 0 1 0 11"/>
+          <path class="slash" d="m16 10 5 5m0-5-5 5"/>
+        </svg>
+        <span id="sound-state" aria-hidden="true">音あり</span>
+      </button>
+    </div>
+    <div class="extra-controls" aria-label="おとうふのリアクション">
+      <button type="button" data-reaction="joy">ジャンプ</button>
+      <button type="button" data-reaction="satisfied">ハート</button>
+    </div>
+    <p class="sound-hint" id="sound-hint" role="status"></p>
+  </main>
+</body>
+</html>

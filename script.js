@@ -120,11 +120,13 @@ mute.addEventListener('click', () => {
 });
 
 document.addEventListener('click', event => {
-  if (waitingForTap && !event.target.closest('button')) void playSound(true);
+  if (!waitingForTap) return;
+  const button = event.target.closest('button');
+  if (!button || button === card.querySelector('#character')) void playSound(true);
 });
 
 window.addEventListener('pageshow', event => {
-  if (event.persisted) pressStamp('page');
+  if (event.persisted && card.dataset.stampMode !== 'manual') pressStamp('page');
 });
 
 if (!AudioContextClass) {
@@ -133,4 +135,10 @@ if (!AudioContextClass) {
 }
 
 controls.hidden = false;
-pressStamp('page');
+if (card.dataset.stampMode) {
+  card.addEventListener('tabetsuna:stamp-completed', () => {
+    animateStamp();
+    void playSound();
+  });
+}
+if (card.dataset.stampMode !== 'manual') pressStamp('page');
